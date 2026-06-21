@@ -18,6 +18,19 @@
   <init>(...);
 }
 
+# ctors of subclasses of ActivityState are called with Java reflection.
+-keep class * extends com.android.gallery3d.app.ActivityState {
+  <init>(...);
+}
+
+-keep class * extends com.android.gallery3d.filtershow.filters.* {
+  <init>(...);
+}
+
+-keep class * extends com.android.gallery3d.filtershow.controller.Control {
+  <init>(...);
+}
+
 -keep class com.android.camera.CameraActivity {
   public boolean isRecording();
   public long getAutoFocusTime();

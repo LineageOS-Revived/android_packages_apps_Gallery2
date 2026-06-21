@@ -30,6 +30,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import androidx.drawerlayout.widget.DrawerLayout;
 import android.text.TextUtils;
 import android.util.Log;
@@ -70,13 +71,11 @@ public final class GalleryActivity extends AbstractGalleryActivity implements On
     public static final String EXTRA_DREAM = "dream";
     public static final String EXTRA_CROP = "crop";
 
-    public static final String ACTION_REVIEW = "com.android.camera.action.REVIEW";
     public static final String KEY_GET_CONTENT = "get-content";
     public static final String KEY_GET_ALBUM = "get-album";
     public static final String KEY_TYPE_BITS = "type-bits";
     public static final String KEY_MEDIA_TYPES = "mediaTypes";
     public static final String KEY_DISMISS_KEYGUARD = "dismiss-keyguard";
-    public static final String KEY_FROM_SNAPCAM = "from-snapcam";
     public static final String KEY_TOTAL_NUMBER = "total-number";
     public static final String QSST = "QSST";
 
@@ -266,7 +265,7 @@ public final class GalleryActivity extends AbstractGalleryActivity implements On
             startGetContent(intent);
             toggleNavBar(false);
         } else if (Intent.ACTION_VIEW.equalsIgnoreCase(action)
-                || ACTION_REVIEW.equalsIgnoreCase(action)){
+                || MediaStore.ACTION_REVIEW.equalsIgnoreCase(action)){
             mDrawerLayoutSupported = false;
             Uri uri = intent.getData();
             if (uri != null) {
@@ -455,16 +454,13 @@ public final class GalleryActivity extends AbstractGalleryActivity implements On
                 Path albumPath = dm.getDefaultSetOf(itemPath);
 
                 data.putString(PhotoPage.KEY_MEDIA_ITEM_PATH, itemPath.toString());
-                if (!intent.getBooleanExtra(KEY_FROM_SNAPCAM, false)) {
-                    data.putBoolean(PhotoPage.KEY_READONLY, true);
-                } else {
-                    int hintIndex = 0;
-                    if (View.LAYOUT_DIRECTION_RTL == TextUtils
-                        .getLayoutDirectionFromLocale(Locale.getDefault())) {
-                        hintIndex = intent.getIntExtra(KEY_TOTAL_NUMBER, 1) - 1;
-                    }
-                    data.putInt(PhotoPage.KEY_INDEX_HINT, hintIndex);
+
+                int hintIndex = 0;
+                if (View.LAYOUT_DIRECTION_RTL == TextUtils
+                    .getLayoutDirectionFromLocale(Locale.getDefault())) {
+                    hintIndex = intent.getIntExtra(KEY_TOTAL_NUMBER, 1) - 1;
                 }
+                data.putInt(PhotoPage.KEY_INDEX_HINT, hintIndex);
 
                 // TODO: Make the parameter "SingleItemOnly" public so other
                 //       activities can reference it.

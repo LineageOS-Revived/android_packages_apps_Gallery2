@@ -1884,10 +1884,6 @@ public class FilterShowActivity extends AbstractPermissionActivity implements On
                 return;
             }
 
-            if (null == CachingPipeline.getRenderScriptContext()) {
-                Log.v(LOGTAG, "RenderScript context destroyed during load");
-                return;
-            }
             final View imageShow = findViewById(R.id.imageShow);
             imageShow.setVisibility(View.VISIBLE);
 
@@ -2561,6 +2557,7 @@ public class FilterShowActivity extends AbstractPermissionActivity implements On
                 requestCode);
     }
 
+    @SuppressWarnings("MissingSuperCall") // TODO: Fix me
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (resultCode == RESULT_OK) {
